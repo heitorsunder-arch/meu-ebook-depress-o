@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Depressão e Caminhos para a Recuperação</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f7fb;
+    color:#263238;
+}
+
+/* MENU */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:999;
+    background:white;
+    padding:16px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 3px 15px rgba(0,0,0,.08);
+}
+
+.logo{
+    font-size:21px;
+    font-weight:bold;
+    color:#405a70;
+}
+
+nav a{
+    text-decoration:none;
+    color:#405a70;
+    margin-left:25px;
+    font-weight:bold;
+}
+
+/* CAPA */
+
+.hero{
+    min-height:650px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:50px 20px;
+
+    background:
+    linear-gradient(
+        rgba(45,70,90,.75),
+        rgba(80,110,130,.75)
+    ),
+    url("https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1600&q=80");
+
+    background-size:cover;
+    background-position:center;
+    color:white;
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.hero h1{
+    font-size:55px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:20px;
+    margin-bottom:35px;
+}
+
+/* BOTÃO */
+
+.btn{
+    display:inline-block;
+    background:white;
+    color:#405a70;
+    padding:16px 32px;
+    border-radius:10px;
+    text-decoration:none;
+    font-size:17px;
+    font-weight:bold;
+    transition:.25s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+/* SEÇÕES */
+
+section{
+    max-width:1050px;
+    margin:auto;
+    padding:80px 25px;
+}
+
+.titulo{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.titulo h2{
+    font-size:36px;
+    color:#405a70;
+    margin-bottom:15px;
+}
+
+.titulo p{
+    font-size:17px;
+    color:#60717d;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.card{
+    background:white;
+    padding:28px;
+    border-radius:16px;
+    box-shadow:0 5px 20px rgba(0,0,0,.07);
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card .numero{
+    font-size:15px;
+    color:#7892a5;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.card h3{
+    color:#405a70;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#586872;
+}
+
+/* CAPÍTULOS */
+
+.capitulos{
+    max-width:none;
+    background:#eaf0f4;
+}
+
+.capitulos-conteudo{
+    max-width:1050px;
+    margin:auto;
+}
+
+.capitulo{
+    background:white;
+    padding:25px;
+    margin:15px 0;
+    border-radius:12px;
+    box-shadow:0 3px 12px rgba(0,0,0,.06);
+}
+
+.capitulo span{
+    color:#7892a5;
+    font-weight:bold;
+}
+
+/* SOLUÇÕES */
+
+.solucao-box{
+    background:white;
+    padding:45px;
+    border-radius:18px;
+    box-shadow:0 5px 25px rgba(0,0,0,.08);
+}
+
+.solucao-box h2{
+    color:#405a70;
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.solucao-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+    margin-top:35px;
+}
+
+.solucao{
+    padding:22px;
+    border:1px solid #e1e7eb;
+    border-radius:12px;
+    background:#fafcfd;
+}
+
+.solucao h3{
+    color:#405a70;
+    margin-bottom:8px;
+}
+
+.solucao p{
+    color:#586872;
+}
+
+/* AJUDA */
+
+.ajuda{
+    margin-top:35px;
+    padding:25px;
+    border-left:6px solid #d59b38;
+    background:#fff6e7;
+    border-radius:10px;
+}
+
+.ajuda strong{
+    color:#91641f;
+}
+
+/* FINAL */
+
+.final{
+    text-align:center;
+    background:#edf2f5;
+    max-width:none;
+}
+
+.final-conteudo{
+    max-width:750px;
+    margin:auto;
+}
+
+.final h2{
+    color:#405a70;
+    font-size:34px;
+    margin-bottom:15px;
+}
+
+/* RODAPÉ */
+
+footer{
+    background:#263238;
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+}
+
+footer p{
+    margin:7px;
+    opacity:.8;
+}
+
+/* CELULAR */
+
+@media(max-width:750px){
+
+    nav{
+        flex-direction:column;
+        gap:12px;
+    }
+
+    nav a{
+        margin:0 8px;
+        font-size:14px;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero p{
+        font-size:17px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .solucao-grid{
+        grid-template-columns:1fr;
+    }
+
+    .solucao-box{
+        padding:25px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- MENU -->
+
+<nav>
+
+<div class="logo">
+Depressão & Recuperação
+</div>
+
+<div>
+
+<a href="#inicio">Início</a>
+<a href="#conteudo">Conteúdo</a>
+<a href="#capitulos">Capítulos</a>
+<a href="#solucoes">Soluções</a>
+
+</div>
+
+</nav>
+
+
+<!-- CAPA -->
+
+<header class="hero" id="inicio">
+
+<div class="hero-content">
+
+<h1>
+Depressão e Caminhos para a Recuperação
+</h1>
+
+<p>
+Um guia informativo para entender a depressão,
+encontrar apoio e conhecer caminhos de cuidado.
+</p>
+
+<!-- ESTE É O BOTÃO QUE SUBSTITUI O "COMPRAR" -->
+
+<a href="#solucoes" class="btn">
+🌱 VER SOLUÇÕES
+</a>
+
+</div>
+
+</header>
+
+
+<!-- APRESENTAÇÃO -->
+
+<section id="conteudo">
+
+<div class="titulo">
+
+<h2>
+Entenda melhor a depressão
+</h2>
+
+<p>
+Informação, acolhimento e caminhos para buscar ajuda.
+</p>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+
+<div class="numero">01</div>
+
+<h3>
+O que é depressão?
+</h3>
+
+<p>
+Entenda o que é a depressão e como ela pode afetar
+pensamentos, sentimentos e atividades do dia a dia.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="numero">02</div>
+
+<h3>
+Reconhecendo sinais
+</h3>
+
+<p>
+Conheça alguns sinais que podem indicar que uma pessoa
+está passando por dificuldades emocionais.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="numero">03</div>
+
+<h3>
+Buscar apoio
+</h3>
+
+<p>
+Descubra por que conversar com pessoas de confiança
+pode ser um primeiro passo importante.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CAPÍTULOS -->
+
+<section class="capitulos" id="capitulos">
+
+<div class="capitulos-conteudo">
+
+<div class="titulo">
+
+<h2>
+Conteúdo do guia
+</h2>
+
+<p>
+Uma visão organizada dos principais assuntos.
+</p>
+
+</div>
+
+
+<div class="capitulo">
+<span>CAPÍTULO 01</span>
+<h3>O que é depressão?</h3>
+<p>Conceitos básicos e informações importantes.</p>
+</div>
+
+
+<div class="capitulo">
+<span>CAPÍTULO 02</span>
+<h3>Possíveis sinais</h3>
+<p>Como reconhecer mudanças persistentes no bem-estar.</p>
+</div>
+
+
+<div class="capitulo">
+<span>CAPÍTULO 03</span>
+<h3>Fatores relacionados</h3>
+<p>Entenda que a depressão pode envolver diferentes fatores.</p>
+</div>
+
+
+<div class="capitulo">
+<span>CAPÍTULO 04</span>
+<h3>Cuidando da rotina</h3>
+<p>Pequenas atitudes que podem apoiar o bem-estar.</p>
+</div>
+
+
+<div class="capitulo">
+<span>CAPÍTULO 05</span>
+<h3>Buscando ajuda</h3>
+<p>Como conversar com pessoas de confiança e profissionais.</p>
+</div>
+
+
+<div class="capitulo">
+<span>CAPÍTULO 06</span>
+<h3>Caminhos para recuperação</h3>
+<p>Estratégias de cuidado e próximos passos.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 30 SOLUÇÕES -->
+
+<section id="solucoes">
+
+<div class="solucao-box">
+
+<h2>
+🌱 30 caminhos para o cuidado
+</h2>
+
+<p>
+Estas sugestões são informações educativas. Elas não substituem
+avaliação ou tratamento profissional.
+</p>
+
+
+<div class="solucao-grid">
+
+
+<div class="solucao">
+<h3>01. Conversar</h3>
+<p>Fale com alguém de confiança sobre o que está sentindo.</p>
+</div>
+
+
+<div class="solucao">
+<h3>02. Procurar apoio</h3>
+<p>Não tente enfrentar todas as dificuldades sozinho.</p>
+</div>
+
+
+<div class="solucao">
+<h3>03. Buscar um profissional</h3>
+<p>Procure orientação de um profissional de saúde quando necessário.</p>
+</div>
+
+
+<div class="solucao">
+<h3>04. Cuidar do sono</h3>
+<p>Tente manter horários regulares para dormir e acordar.</p>
+</div>
+
+
+<div class="solucao">
+<h3>05. Alimentação regular</h3>
+<p>Procure manter refeições regulares e variadas.</p>
+</div>
+
+
+<div class="solucao">
+<h3>06. Beber água</h3>
+<p>A hidratação faz parte dos cuidados básicos do dia a dia.</p>
+</div>
+
+
+<div class="solucao">
+<h3>07. Fazer movimento</h3>
+<p>Atividades leves podem ser uma opção adequada para algumas pessoas.</p>
+</div>
+
+
+<div class="solucao">
+<h3>08. Sair um pouco</h3>
+<p>Quando possível, mudar de ambiente pode ser agradável.</p>
+</div>
+
+
+<div class="solucao">
+<h3>09. Criar uma rotina</h3>
+<p>Organize horários básicos para suas atividades.</p>
+</div>
+
+
+<div class="solucao">
+<h3>10. Fazer listas</h3>
+<p>Anote tarefas para organizar melhor o dia.</p>
+</div>
+
+
+<div class="solucao">
+<h3>11. Pequenas metas</h3>
+<p>Escolha objetivos simples e possíveis.</p>
+</div>
+
+
+<div class="solucao">
+<h3>12. Organizar um espaço</h3>
+<p>Comece por uma pequena parte do ambiente.</p>
+</div>
+
+
+<div class="solucao">
+<h3>13. Criatividade</h3>
+<p>Desenhar, escrever ou criar pode ser uma forma de expressão.</p>
+</div>
+
+
+<div class="solucao">
+<h3>14. Música</h3>
+<p>Ouça músicas que sejam agradáveis para você.</p>
+</div>
+
+
+<div class="solucao">
+<h3>15. Ler</h3>
+<p>Escolha uma leitura leve e interessante.</p>
+</div>
+
+
+<div class="solucao">
+<h3>16. Pausas das telas</h3>
+<p>Reserve momentos para descansar do celular e das redes.</p>
+</div>
+
+
+<div class="solucao">
+<h3>17. Manter amizades</h3>
+<p>Procure continuar conectado a pessoas seguras.</p>
+</div>
+
+
+<div class="solucao">
+<h3>18. Gentileza consigo</h3>
+<p>Evite se culpar por estar passando por uma fase difícil.</p>
+</div>
+
+
+<div class="solucao">
+<h3>19. Fazer uma pausa</h3>
+<p>Quando estiver sobrecarregado, pare por alguns minutos.</p>
+</div>
+
+
+<div class="solucao">
+<h3>20. Momentos agradáveis</h3>
+<p>Procure pequenas atividades que tragam conforto.</p>
+</div>
+
+
+<div class="solucao">
+<h3>21. Pedir companhia</h3>
+<p>Peça para alguém acompanhar você quando precisar.</p>
+</div>
+
+
+<div class="solucao">
+<h3>22. Falar sobre sentimentos</h3>
+<p>Colocar sentimentos em palavras pode facilitar a comunicação.</p>
+</div>
+
+
+<div class="solucao">
+<h3>23. Informação confiável</h3>
+<p>Procure aprender sobre saúde mental em fontes confiáveis.</p>
+</div>
+
+
+<div class="solucao">
+<h3>24. Procurar apoio na escola</h3>
+<p>Converse com um adulto responsável quando precisar.</p>
+</div>
+
+
+<div class="solucao">
+<h3>25. Acompanhamento</h3>
+<p>Siga as orientações dos profissionais que acompanham você.</p>
+</div>
+
+
+<div class="solucao">
+<h3>26. Ter paciência</h3>
+<p>A melhora pode acontecer gradualmente.</p>
+</div>
+
+
+<div class="solucao">
+<h3>27. Valorizar avanços</h3>
+<p>Pequenas conquistas também são importantes.</p>
+</div>
+
+
+<div class="solucao">
+<h3>28. Dividir problemas</h3>
+<p>Separe situações difíceis em pequenos passos.</p>
+</div>
+
+
+<div class="solucao">
+<h3>29. Manter contato</h3>
+<p>Continue procurando pessoas que possam oferecer apoio.</p>
+</div>
+
+
+<div class="solucao">
+<h3>30. Pedir ajuda em uma crise</h3>
+<p>Em uma situação de emergência, procure ajuda imediatamente.</p>
+</div>
+
+
+</div>
+
+
+<!-- ÁREA DE AJUDA -->
+
+<div class="ajuda">
+
+<strong>⚠️ Precisa de ajuda urgente?</strong>
+
+<p>
+Se você estiver em perigo imediato ou sentir que não consegue
+se manter seguro, procure imediatamente um adulto de confiança
+e um serviço de emergência da sua região.
+</p>
+
+<p>
+No Brasil, o CVV atende pelo telefone <strong>188</strong>.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section class="final">
+
+<div class="final-conteudo">
+
+<h2>
+Você não precisa enfrentar tudo sozinho.
+</h2>
+
+<p>
+Buscar ajuda é um passo importante. Informação pode ajudar,
+mas o acompanhamento adequado de profissionais de saúde
+é fundamental quando os sintomas persistem ou atrapalham
+a vida cotidiana.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- RODAPÉ -->
+
+<footer>
+
+<p>
+<strong>Depressão e Caminhos para a Recuperação</strong>
+</p>
+
+<p>
+Material educativo — não substitui orientação profissional.
+</p>
+
+<p>
+© 2026
+</p>
+
+</footer>
+
+
+</body>
+</html>
